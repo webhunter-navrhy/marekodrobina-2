@@ -1,0 +1,11 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set titulek = 'Služby' %}
+{% set popis = 'Marek Odrobina pomáhá firmám i jednotlivcům dostat peníze do kondice: ceny, faktury, neplatiči, smlouvy i rodinný rozpočet.' %}
+{% block obsah %}
+{{ k.uvod('S čím vám můžu pomoct', 'Podnikatelé i lidé, kteří řeší peníze doma, mají často stejný problém: vydělají dost, a přesto jim nezůstává. Vyberte si, odkud přicházíte.') }}
+<section class="sekce" aria-label="Služby pro firmy a jednotlivce">
+  <div class="obal">{{ k.zalozky_sluzeb() }}</div>
+</section>
+{{ k.zaver() }}
+{% endblock %}

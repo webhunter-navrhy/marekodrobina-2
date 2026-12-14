@@ -1,0 +1,15 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set titulek = 'Obchodní podmínky' %}
+{% set popis = 'Obchodní podmínky prodeje e-knih a audioknih na marekodrobina.cz.' %}
+{% block obsah %}
+{{ k.uvod('Obchodní podmínky', '') }}
+<section class="sekce" aria-label="Znění podmínek">
+  <div class="obal">
+    <p class="pozn-navrh">{{ data.podminky.pozn }}</p>
+    <div class="text">
+      {% for b in data.podminky.bloky %}{% if b.t == 'h' %}<h2>{{ b.text }}</h2>{% else %}<p>{{ b.text }}</p>{% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

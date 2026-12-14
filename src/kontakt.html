@@ -1,0 +1,35 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set titulek = 'Kontakt a časté otázky' %}
+{% set popis = 'Domluvte si konzultaci s Markem Odrobinou. Kontakt, formulář a odpovědi na časté otázky.' %}
+{% set ns = namespace(q=[]) %}{% for x in data.faq.otazky %}{% set ns.q = ns.q + [{"@type": "Question", "name": x.q, "acceptedAnswer": {"@type": "Answer", "text": x.a}}] %}{% endfor %}
+{% set jsonld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": ns.q}|tojson %}
+{% set ad = site.kontakt.adresa %}
+{% block obsah %}
+{{ k.uvod('Domluvme si konzultaci', 'Napište, co řešíte, klidně jen pár vět. Ozvu se a domluvíme termín.') }}
+<section class="sekce" aria-labelledby="form-h">
+  <div class="obal kontakt-mrizka">
+    <div>
+      <h2 id="form-h" class="sr">Formulář</h2>
+      {% include "_formular.html" %}
+    </div>
+    <aside class="kontakt-udaje" aria-labelledby="udaje-h">
+      <h2 id="udaje-h">Kontakt</h2>
+      <p><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a></p>
+      {% if site.kontakt.telefon %}<p><a href="tel:+420{{ site.kontakt.telefon|replace(' ', '') }}">+420 {{ site.kontakt.telefon }}</a></p>{% endif %}
+      <p>{{ ad.ulice }}<br>{{ ad.psc }} {{ ad.mesto }}</p>
+      <p><small>Provozovatel {{ site.provozovatel }}, IČO {{ site.ico[:3] }} {{ site.ico[3:5] }} {{ site.ico[5:] }}</small></p>
+    </aside>
+  </div>
+</section>
+<section class="sekce sekce--mlha" id="faq" aria-labelledby="faq-h">
+  <div class="obal">
+    <h2 id="faq-h" class="sekce__h">Časté otázky</h2>
+    <div class="faq">
+      {% for x in data.faq.otazky %}
+      <details{% if loop.first %} open{% endif %}><summary>{{ x.q }}</summary><p>{{ x.a }}</p></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

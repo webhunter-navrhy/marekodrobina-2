@@ -1,0 +1,24 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set titulek = 'Zdarma ke stažení' %}
+{% set popis = 'Ukázková kapitola knihy Jak vylepšit cashflow firmy zdarma od Marka Odrobiny.' %}
+{% set typy = {'kapitola': 'Kapitola knihy · PDF', 'checklist': 'Kontrolní seznam · PDF', 'sablona': 'Šablona · DOCX', 'tabulka': 'Tabulka · XLSX'} %}
+{% block obsah %}
+{{ k.uvod('Zdarma ke stažení', 'První kapitola knihy Jak vylepšit cashflow firmy. Zadejte e-mail a pošleme vám ji jako PDF.', drobek=('Inspirace', 'inspirace')) }}
+<section class="sekce" aria-label="Materiály">
+  <div class="obal">
+    {% set m = data.materialy.polozky[0] %}
+    <div class="stahni-kniha" id="{{ m.typ }}">
+      <div class="stahni-kniha__obalka">{{ img(data.kniha.tituly[0].obalka, 'Obálka knihy ' ~ data.kniha.tituly[0].nazev, sizes='(max-width: 700px) 60vw, 360px', eager=true) }}</div>
+      <div class="stahni">
+        <p class="stahni__typ">{{ typy[m.typ] }}</p>
+        <h2>{{ m.nazev }}</h2>
+        <p>{{ m.popis }}</p>
+        {{ k.email_form('Poslat na e-mail', 'Ukázka formuláře: nic se neodesílá. Po spuštění webu kapitola přijde e-mailem.', id=m.typ) }}
+      </div>
+    </div>
+    <p class="pozn-navrh">{{ data.materialy.pozn }}</p>
+  </div>
+</section>
+{{ k.newsletter() }}
+{% endblock %}

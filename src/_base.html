@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titulek ~ ' – ' ~ site.nazev if titulek else site.nazev ~ ' – finanční zdraví firem i domácností' }}</title>
+<meta name="description" content="{{ popis or site.popis }}">
+{% if site.navrh or noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<meta name="theme-color" content="{{ site.theme_color }}">
+<link rel="canonical" href="{{ site.url }}{{ cesta ~ '/' if cesta else '' }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="{{ titulek or site.nazev }}">
+<meta property="og:description" content="{{ popis or site.popis }}">
+<meta property="og:url" content="{{ site.url }}{{ cesta ~ '/' if cesta else '' }}">
+{% if og_url %}<meta property="og:image" content="{{ og_url }}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
+<link rel="icon" href="{{ base }}logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ base }}logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ base }}logo/favicon-180.png">
+<link rel="preload" href="{{ base }}fonts/AlbertSans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset('css/fonts.css') }}">
+<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+{% block head %}{% endblock %}
+{% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
+</head>
+<body class="{% block body_trida %}{% endblock %}">
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<header class="hlavicka" data-hlavicka>
+  <div class="hlavicka__in">
+    <a href="{{ url('') }}" class="hlavicka__logo" aria-label="{{ site.nazev }} – úvod">
+      <img src="{{ base }}{{ site.logo }}" alt="{{ site.nazev }}" width="210" height="50">
+    </a>
+    <nav class="menu" aria-label="Hlavní">
+      <ul class="menu__seznam">
+      {% for n in site.nav %}
+        <li class="menu__polozka{% if n.get('pod') %} ma-pod{% endif %}{% if cesta and (cesta == n.href or cesta.startswith(n.href ~ '/') or (n.get('pod') and cesta.split('/')[0] in n.pod|map(attribute='href')|list)) %} je-aktivni{% endif %}">
+          <a href="{{ url(n.href) }}"{% if cesta == n.href %} aria-current="page"{% endif %}>{{ n.text }}</a>
+          {% if n.get('pod') %}
+          <button class="menu__sipka" type="button" aria-expanded="false" aria-label="{{ n.text }} – podnabídka"><svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <ul class="menu__pod">
+            {% for p in n.pod %}<li><a href="{{ url(p.href) }}"{% if cesta == p.href %} aria-current="page"{% endif %}>{{ p.text }}</a></li>{% endfor %}
+          </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+      </ul>
+    </nav>
+    <a class="tlacitko tlacitko--hlavicka" href="{{ url(site.cta.href) }}">{{ site.cta.text }}</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="panel" data-burger><span></span><span></span><span class="sr">Menu</span></button>
+  </div>
+</header>
+<div class="panel" id="panel" data-panel hidden>
+  <nav aria-label="Mobilní">
+    <ul>
+    {% for n in site.nav %}
+      <li><a class="panel__hlavni" href="{{ url(n.href) }}">{{ n.text }}</a>
+      {% if n.get('pod') %}<ul class="panel__pod">{% for p in n.pod %}<li><a href="{{ url(p.href) }}">{{ p.text }}</a></li>{% endfor %}</ul>{% endif %}
+      </li>
+    {% endfor %}
+    </ul>
+  </nav>
+  <a class="tlacitko" href="{{ url(site.cta.href) }}">{{ site.cta.text }}</a>
+  <p class="panel__kontakt"><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a></p>
+</div>
+<main id="obsah">
+{% block obsah %}{% endblock %}
+</main>
+<footer class="paticka">
+  <div class="obal paticka__in">
+    <div class="paticka__znacka">
+      <img src="{{ base }}logo/logo_sans_svetla_pruhledne.svg" alt="{{ site.nazev }}" width="240" height="71" loading="lazy">
+      <p>Dostaňte svůj účet do&nbsp;kondice. Pro firmy i&nbsp;domácnosti.</p>
+    </div>
+    <nav class="paticka__nav" aria-label="Patička">
+      <ul>
+        {% for n in site.nav %}<li><a href="{{ url(n.href) }}">{{ n.text }}</a></li>{% endfor %}
+        <li><a href="{{ url('test-financniho-zdravi') }}">Test finančního zdraví</a></li>
+        <li><a href="{{ url('cashflow-kalkulacka') }}">Cashflow kalkulačka</a></li>
+      </ul>
+    </nav>
+    <div class="paticka__kontakt">
+      <p><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a><br>
+      <a href="tel:+420{{ site.kontakt.telefon|replace(' ', '') }}">{{ site.kontakt.telefon }}</a></p>
+      <p>{{ site.kontakt.adresa.ulice }}<br>{{ site.kontakt.adresa.psc }} {{ site.kontakt.adresa.mesto }}</p>
+      {% for s in site.sameas %}<p><a href="{{ s }}" rel="noopener" target="_blank">Facebook</a></p>{% endfor %}
+    </div>
+  </div>
+  <div class="obal paticka__spodek">
+    <p>Provozovatel {{ site.provozovatel }}, IČO 034&nbsp;61&nbsp;360</p>
+    <p><a href="{{ url('obchodni-podminky') }}">Obchodní podmínky</a></p>
+  </div>
+</footer>
+<script src="{{ asset('js/main.js') }}" defer></script>
+</body>
+</html>

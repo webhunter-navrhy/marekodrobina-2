@@ -1,0 +1,63 @@
+{
+ "tituly": [
+  {
+   "slug": "jak-vylepsit-cashflow-firmy",
+   "nazev": "Jak vylepšit cashflow firmy",
+   "podtitul": "… a tím i svoje příjmy",
+   "obalka": "kniha-obalka.png",
+   "rozsah": "120 stran",
+   "perex": "Kniha nabitá informacemi, praktickými doporučeními i tématy k promyšlení. Marek Odrobina v ní prozradí, jakým základním chybám se jako podnikatel vyhnout, abyste konečně získali to, po čem toužíte – ať už je to finanční klid, čas na rodinu, nebo prostředky na koníčky.",
+   "popis": "120 stran textu nabitého know-how, zkušenostmi a praktickými radami, jak zlepšit finanční situaci vaší firmy, a tím i tu vaši.",
+   "prinosy": [
+    "Naučí vás správně pracovat s penězi",
+    "Odhalí rezervy bránící vyšším příjmům vaší firmy",
+    "Inspiruje k vylepšením toku peněz",
+    "Poradí, jak se bránit ztrátám"
+   ],
+   "formaty": [
+    {
+     "id": "ebook",
+     "nazev": "E-kniha",
+     "puvodni": 449,
+     "cena": 249,
+     "pro": "Pokud si raději čtete a podíváte se rádi i na obrázky."
+    },
+    {
+     "id": "kombo",
+     "nazev": "E-kniha + audiokniha",
+     "puvodni": 898,
+     "cena": 399,
+     "pro": "Ideální kombinace textu a mluveného slova, jestli se k prosperitě chcete dostat co nejrychleji.",
+     "doporuceno": true
+    },
+    {
+     "id": "audio",
+     "nazev": "Audiokniha",
+     "puvodni": 449,
+     "cena": 249,
+     "pro": "Pokud si knihu raději poslechnete cestou do práce, na procházce či při žehlení."
+    }
+   ],
+   "pozn_cena": "Ceny jsou konečné. Prodávající není plátcem DPH.",
+   "kroky": [
+    {
+     "nazev": "Odhalit chyby a slabá místa v toku peněz",
+     "text": "Podnikatele často nikdo neučil základní návyky zacházení s penězi – od vymyšlení ceny přes fakturaci až po upomínání nezaplacených faktur."
+    },
+    {
+     "nazev": "Naučit se pár jednoduchých triků",
+     "text": "Když si uvědomíte, kolik peněz chcete, zvládnete i techniku, jak si o ně správně říct, vyhnete se nejčastějším chybám, které zákazníky vyplaší, a odoláte tlaku na snížení ceny."
+    },
+    {
+     "nazev": "Osvojit si pár užitečných zvyků",
+     "text": "Zbavíte se zlozvyků a mýtů o podnikání, které brání příjmu peněz i jejich rozumnému výdaji. Peněžní tok je totiž nejen o přítoku, ale i o odtoku."
+    },
+    {
+     "nazev": "Najít další rady, úvahy a inspirace",
+     "text": "Zjistíte, že některé zažité představy o podnikání jsou iluzorní a nevedou ani k bohatství, ani ke stabilitě, ani k radosti z práce."
+    }
+   ]
+  }
+ ],
+ "pripravujeme": "Další tituly připravujeme. Chcete vědět o nové knize jako první? Přihlaste se k odběru novinek."
+}

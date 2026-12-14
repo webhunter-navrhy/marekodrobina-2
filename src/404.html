@@ -1,0 +1,13 @@
+{% extends "_base.html" %}
+{% from "_komponenty.html" import linka %}
+{% set titulek = 'Stránka nenalezena – ' ~ site.nazev %}
+{% set noindex = true %}
+{% block obsah %}
+<section class="chyba"><div class="obal">
+  <p class="drobek">Chyba 404</p>
+  <h1>Tahle stránka tu není.</h1>
+  {{ linka('uvod__linka je-videt') }}
+  <p>Adresa se možná změnila. Zkuste úvod, nebo se rovnou podívejte, co vám můžu nabídnout.</p>
+  <p><a class="tlacitko" href="{{ url('') }}">Zpět na úvod</a> <a class="odkaz-sipka" href="{{ url('sluzby') }}">Služby</a></p>
+</div></section>
+{% endblock %}

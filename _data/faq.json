@@ -1,0 +1,36 @@
+{
+ "otazky": [
+  {
+   "q": "Jak probíhá konzultace?",
+   "a": "Napíšete, co řešíte, a domluvíme si termín. Na konzultaci projdeme vaši situaci a odnesete si konkrétní kroky. Formu a cenu konzultace doplníme."
+  },
+  {
+   "q": "Je konzultace pro firmy, nebo i pro jednotlivce?",
+   "a": "Pro obojí. Firmám pomáhám s tokem peněz, cenami, pohledávkami a smlouvami. Jednotlivcům s osobními financemi a se zdražením u živností."
+  },
+  {
+   "q": "Jste finanční poradce?",
+   "a": "Ne. Jsem advokát a dlouhé roky pracuji s podnikateli. Na konzultacích, v knize i v článcích se dělím o to, co s penězi funguje v praxi – srozumitelně a bez mlžení. Neprodávám investice ani pojištění."
+  },
+  {
+   "q": "V jakých formátech je kniha?",
+   "a": "Jako e-kniha, audiokniha, nebo výhodně obojí v kombinaci. Po zaplacení vám přijde odkaz ke stažení."
+  },
+  {
+   "q": "Jsou ceny s DPH?",
+   "a": "Ceny jsou konečné. Prodávající není plátcem DPH."
+  },
+  {
+   "q": "Pro koho je kniha?",
+   "a": "Pro malé a začínající podnikatele, živnostníky a každého, kdo má pocit, že dře, a peníze přesto nestačí."
+  },
+  {
+   "q": "Ukládá test finančního zdraví moje odpovědi?",
+   "a": "Ne. Test je orientační, počítá se jen ve vašem prohlížeči a nikam se neodesílá."
+  },
+  {
+   "q": "Jak se přihlásím k newsletteru a jak se odhlásím?",
+   "a": "Zadáte e-mail a vyberete, jestli vás zajímají spíš firemní, nebo osobní finance. Odhlásit se můžete jedním kliknutím v každém e-mailu."
+  }
+ ]
+}

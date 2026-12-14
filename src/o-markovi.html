@@ -1,0 +1,39 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set o = data.omne %}
+{% set titulek = 'O Markovi' %}
+{% set popis = 'Marek Odrobina, advokát a autor knihy Jak vylepšit cashflow firmy. Příběh o tom, jak si na podnikatelskou latinu přišel sám.' %}
+{% set fotky = ['05107.jpg', '04929.jpg', '05030.jpg', '04818.jpg'] %}
+{% set alty = ['Marek Odrobina ve svetru se šálkem kávy', 'Marek Odrobina v modrém saku se založenýma rukama', 'Marek Odrobina v šedém saku na kožené sedačce', 'Marek Odrobina v kostkovaném saku'] %}
+{% block obsah %}
+{{ k.uvod(o.titulek, o.perex) }}
+<section class="sekce" aria-label="Příběh">
+  <div class="obal pribeh">
+    {% for p in o.pribeh %}
+    <div class="pribeh__kus">
+      <div class="foto foto--vyska">{{ img(fotky[loop.index0], alt=alty[loop.index0], sizes='(min-width: 900px) 40vw, 100vw') }}</div>
+      <div class="text">
+        <h2>{{ p.nadpis }}</h2>
+        {% for t in p.text %}<p>{{ t }}</p>{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+<section class="sekce sekce--mlha" aria-labelledby="citace-h">
+  <div class="obal">
+    <h2 id="citace-h" class="sr">Co jsem se naučil</h2>
+    <blockquote class="omne__citace omne__citace--velka"><p>{{ o.citace }}</p></blockquote>
+    <p class="citace-podpis">{{ k.znak() }}<span>Marek Odrobina</span></p>
+  </div>
+</section>
+<section class="sekce" aria-labelledby="naucte-h">
+  <div class="obal">
+    <h2 id="naucte-h" class="sekce__h">Proč to dělám</h2>
+    <p class="sekce__perex">{{ o.proc }}</p>
+    <ul class="naucte">{% for n in o.naucte %}<li>{{ n }}</li>{% endfor %}</ul>
+    <p class="pozn-navrh">{{ o.pozn }}</p>
+  </div>
+</section>
+{{ k.zaver() }}
+{% endblock %}

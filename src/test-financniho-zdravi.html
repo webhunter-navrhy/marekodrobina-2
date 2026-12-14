@@ -1,0 +1,19 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set titulek = 'Test finančního zdraví' %}
+{% set popis = 'Šest otázek, dvě minuty. Zjistěte, jestli jsou peníze vaší firmy nebo domácnosti v kondici.' %}
+{% block obsah %}
+{{ k.uvod('Test finančního zdraví', 'Šest otázek, dvě minuty. Vyberte, jestli test děláte za firmu, nebo sami za sebe, a odpovídejte popravdě. Nikam se nic neposílá.') }}
+<section class="sekce nastroje nastroje--stranka" aria-label="Test">
+  <div class="obal"><div class="uzky">{{ k.test() }}</div></div>
+</section>
+<section class="sekce" aria-labelledby="dal-h">
+  <div class="obal">
+    <h2 id="dal-h" class="sekce__h">Co dál</h2>
+    <ul class="rozcestnik">
+      <li><a href="{{ url('cashflow-kalkulacka') }}"><b>Cashflow kalkulačka</b><span>Spočítejte, kolik peněz vám drží odběratelé a jak bude vypadat účet za rok.</span></a></li>
+      <li><a href="{{ url('kontakt') }}"><b>Konzultace</b><span>Projdeme výsledek spolu a domluvíme první kroky.</span></a></li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

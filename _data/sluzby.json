@@ -1,0 +1,54 @@
+{
+ "pozn": "Popis služeb je návrh textu ke kontrole – formy a ceny doplníme podle Marka.",
+ "firmy": {
+  "nazev": "Pro firmy",
+  "titulek": "Firma, která vydělává, a přesto nemá peníze?",
+  "perex": "Zakázek je dost, práce taky, ale na účtu pořád málo. Většinou nejde o to vydělat víc, ale nenechat peníze utéct cestou: v ceně, ve fakturách, v nezaplacených pohledávkách a ve smlouvách.",
+  "foto": "05030.jpg",
+  "polozky": [
+   {
+    "nazev": "Rozbor toku peněz",
+    "otazka": "Kam se ztrácejí peníze, které firma vydělá?",
+    "text": "Projdeme spolu cestu peněz od vymyšlení ceny přes fakturaci až po upomínky. Najdeme místa, kudy peníze utíkají, a domluvíme pár kroků, které se dají zavést hned."
+   },
+   {
+    "nazev": "Ceny a jak si o ně říct",
+    "otazka": "Bojíte se zdražit, aby zákazníci neodešli?",
+    "text": "Nastavíme cenu, za kterou se vám vyplatí pracovat, a připravíme, jak ji klientům oznámit a jak odolat tlaku na slevu."
+   },
+   {
+    "nazev": "Neplatiči a smlouvy",
+    "otazka": "Odběratelé platí pozdě, nebo vůbec?",
+    "text": "Zkušenosti z advokátní praxe v kostce: jak si partnera prověřit, co mít ve smlouvě a jak se zajistit dřív, než vznikne dluh. Prevence je levnější než exekuce."
+   },
+   {
+    "nazev": "Přednášky a workshopy",
+    "otazka": "Chcete, aby to s penězi uměl celý tým?",
+    "text": "Přednáška nebo workshop pro majitele, obchodníky i fakturantky: srozumitelně, s příklady z praxe a bez kázání."
+   }
+  ]
+ },
+ "jednotlivci": {
+  "nazev": "Pro jednotlivce",
+  "titulek": "Od výplaty k výplatě už ne.",
+  "perex": "Pro živnostníky, terapeuty, řemeslníky i zaměstnance, kteří chtějí mít v penězích klid. Bez tabulek, kterým nikdo nerozumí, a bez utahování opasku.",
+  "foto": "05261.jpg",
+  "polozky": [
+   {
+    "nazev": "Osobní finanční prohlídka",
+    "otazka": "Peníze přijdou a za pár dní nejsou?",
+    "text": "Na jedné konzultaci se podíváme, kudy vám peníze tečou, a nastavíme pár jednoduchých zvyků, aby vám na konci měsíce zbývalo."
+   },
+   {
+    "nazev": "Zdražení pro živnostníky",
+    "otazka": "Pracujete do úmoru a pořád to nestačí?",
+    "text": "Spočítáme, kolik si opravdu potřebujete říct, a připravíme, jak novou cenu sdělit stávajícím klientům bez trémy."
+   },
+   {
+    "nazev": "Kniha a konzultace",
+    "otazka": "Chcete začít sami, ale ne úplně sami?",
+    "text": "Přečtete si knihu, vyzkoušíte, co v ní je, a na konzultaci probereme, co ve vašem případě funguje a co ne."
+   }
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set titulek = 'Knihy' %}
+{% set popis = 'Knihy Marka Odrobiny o penězích ve firmě i doma. Jak vylepšit cashflow firmy jako e-kniha i audiokniha.' %}
+{% block obsah %}
+{{ k.uvod('Knihy', 'Co jsem se naučil za roky práce s podnikateli, jsem sepsal tak, aby se to dalo číst večer a ráno použít.') }}
+{% for t in data.kniha.tituly %}
+<section class="sekce" aria-labelledby="kn-{{ loop.index }}">
+  <div class="obal dve">
+    <a href="{{ url('knihy/' ~ t.slug) }}" tabindex="-1" aria-hidden="true"><img class="kniha-detail__obalka" src="{{ img_url(t.obalka, 640) }}" alt="" width="640" height="825" loading="eager"></a>
+    <div class="text">
+      <p class="kniha-detail__meta">E-kniha a audiokniha · {{ t.rozsah }}</p>
+      <h2 id="kn-{{ loop.index }}" class="kniha-detail__nazev">{{ t.nazev }} <span>{{ t.podtitul }}</span></h2>
+      <p>{{ t.perex }}</p>
+      <ul>{% for p in t.prinosy %}<li>{{ p }}</li>{% endfor %}</ul>
+      <p class="kniha-detail__akce"><a class="tlacitko" href="{{ url('knihy/' ~ t.slug) }}">Detail a nákup</a> <span>od {{ t.formaty|map(attribute='cena')|min }} Kč</span></p>
+    </div>
+  </div>
+</section>
+{% endfor %}
+<section class="sekce" aria-labelledby="dalsi-h">
+  <div class="obal">
+    <div class="pripravujeme">
+      <h3 id="dalsi-h">Další tituly</h3>
+      <p>{{ data.kniha.pripravujeme }}</p>
+    </div>
+  </div>
+</section>
+<section class="sekce sekce--mlha" aria-label="Ukázková kapitola">
+  <div class="obal">{{ k.kapitola_zdarma('knihy__zdarma') }}</div>
+</section>
+{% endblock %}

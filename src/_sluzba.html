@@ -1,0 +1,37 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set sl = data.sluzby[klic] %}
+{% block obsah %}
+{{ k.uvod(sl.titulek, sl.perex, drobek=('Služby', 'sluzby')) }}
+<section class="sekce" aria-labelledby="otazky-h">
+  <div class="obal">
+    <h2 id="otazky-h" class="sekce__h">{{ sl.nazev }}: s&nbsp;čím přicházíte</h2>
+    <ul class="otazky">
+      {% for p in sl.polozky %}
+      <li>
+        <p class="otazky__q">{{ p.otazka }}</p>
+        <div class="otazky__a"><h3>{{ p.nazev }}</h3><p>{{ p.text }}</p></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+<section class="sekce" aria-labelledby="postup-h">
+  <div class="obal dve">
+    <div class="foto foto--vyska">{{ img(foto2, alt='Marek Odrobina', sizes='(min-width: 900px) 40vw, 100vw') }}</div>
+    <div class="text">
+      <h2 id="postup-h">Jak spolupráce začíná</h2>
+      <p>Napíšete mi, co řešíte, klidně jen pár vět. Domluvíme si první konzultaci a&nbsp;projdeme vaši situaci tak, jak opravdu je.</p>
+      <p>Z&nbsp;konzultace odcházíte s&nbsp;konkrétními kroky, které můžete udělat hned. Když bude potřeba víc, domluvíme se, jak dál.</p>
+      {% if klic == 'firmy' %}
+      <p>Než se ozvete, můžete si zkusit <a href="{{ url('cashflow-kalkulacka') }}">cashflow kalkulačku</a> nebo si přečíst <a href="{{ url('knihy/jak-vylepsit-cashflow-firmy') }}">knihu Jak vylepšit cashflow firmy</a>.</p>
+      {% else %}
+      <p>Než se ozvete, můžete si udělat <a href="{{ url('test-financniho-zdravi') }}">test finančního zdraví</a> nebo si zdarma stáhnout <a href="{{ url('ke-stazeni') }}">ukázkovou kapitolu knihy</a>.</p>
+      {% endif %}
+      <p><a class="tlacitko" href="{{ url('kontakt') }}">Domluvit konzultaci</a></p>
+      <p class="pozn-navrh">{{ data.sluzby.pozn }}</p>
+    </div>
+  </div>
+</section>
+{{ k.zaver() }}
+{% endblock %}

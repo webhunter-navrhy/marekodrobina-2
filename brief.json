@@ -1,0 +1,91 @@
+{
+ "firma": "Marek Odrobina (provozovatel 2Marks s.r.o.)",
+ "zakazka": "Bite Marks Media (Mgr. Maryna Rebar) – 2 vizuálně odlišné návrhy webu + logo; mail UID 4325, 14. 12. 2026",
+ "obor": "osobní značka – expert na finanční zdraví firem a jednotlivců, autor knihy, vzdělávací obsah",
+ "mesto": "Praha",
+ "ico": "03461360 (zdroj: stary/kontakt.html, obchodni-podminky.html)",
+ "kontakty": {
+  "email": "jsem@marekodrobina.cz",
+  "telefon": "212 242 111",
+  "adresa": "Revoluční 17, 110 00 Praha 1",
+  "zdroj": "stary/kontakt.html"
+ },
+ "cilova_skupina": "malí a začínající podnikatelé, OSVČ, jednotlivci, kteří žijí od výplaty k výplatě (zdroj: stary/jak-zlepsit-cashflow.html)",
+ "ton": "osobní, přímý, s humorem („trochu bohém“, „podnikatelská latina“), nekáže („nemám patent na rozum“); NE korporát, NE finanční poradce, NE advokátní kancelář (mail)",
+ "brand": {
+  "logo": "nové logo „O s pírkem“ (logo/out/sada) – serif varianta pro web A, sans pro web B",
+  "barvy": {
+   "text": "#143A5E",
+   "oblouk": "#1F5E96",
+   "pírko": "#3A8FD0",
+   "světlá modř": "#9ACDF4",
+   "tmavá": "#0F2A44",
+   "zeď z focení": "#062D47"
+  },
+  "pozadavek": "odstíny modré, žádná žlutá (mail)",
+  "claimy": [
+   "dostaňte svůj účet do kondice",
+   "Jak nežít od výplaty k výplatě",
+   "Jak dostávat zaplaceno tolik, kolik chcete",
+   "Jak se nebát faktur a složenek",
+   "Přestalo mi stačit čekat, než někdo za mnou přijde. Jdu proto já za vámi."
+  ]
+ },
+ "fotky": "brand focení (fotky/m 2400 px, SharePoint Ceralová); cizí knihy vyretušované na jeho knihu (kniha/out); fotky s Atomovými návyky, Dreiserem a stohy cizích knih NEPOUŽITY",
+ "fakta": [
+  {
+   "fakt": "Právnická fakulta UK v Praze, od 2. semestru učedník v advokátní kanceláři",
+   "zdroj": "stary/muj-pribeh.html"
+  },
+  {
+   "fakt": "jediný právník obchodního řetězce, potom advokátní zkoušky",
+   "zdroj": "stary/muj-pribeh.html"
+  },
+  {
+   "fakt": "„výsledky více než 20 let práce s podnikateli“ (text z r. 2020)",
+   "zdroj": "stary/muj-pribeh.html"
+  },
+  {
+   "fakt": "kniha Jak zlepšit cashflow firmy … a tím i svoje příjmy, 120 stran, eBook / audiokniha / kombo",
+   "zdroj": "stary/jak-zlepsit-cashflow.html"
+  },
+  {
+   "fakt": "ceny: eBook 449 → 249 Kč, audiokniha 449 → 249 Kč, kombo 898 → 399 Kč, neplátce DPH",
+   "zdroj": "stary/jak-zlepsit-cashflow.html"
+  },
+  {
+   "fakt": "reference Táňa (dětská neuropsycholožka), Jirka (Veteráni na Truc), Lýdie (masáže)",
+   "zdroj": "stary/jak-zlepsit-cashflow.html"
+  },
+  {
+   "fakt": "10 článků blogu (2017–2021), plné texty",
+   "zdroj": "marekodrobina.cz, stary/clanky"
+  },
+  {
+   "fakt": "provozovatel 2Marks s.r.o., Revoluční 17, Praha 1, IČO 034 61 360, neplátce DPH",
+   "zdroj": "stary/kontakt.html"
+  },
+  {
+   "fakt": "Marek má YouTube kanál „Videoprávník“ (@marekodrobina) s 11 veřejnými videi o cenách, placení faktur a cashflow; na webu je 9 z nich (skutečné názvy, náhledy a odkazy).",
+   "zdroj": "https://www.youtube.com/@marekodrobina/videos"
+  }
+ ],
+ "nepouzito": [
+  "statistiky 42 / 59 / 17 % ze starého webu – bez zdroje",
+  "„15 let“ / „20 let“ jako aktuální číslo – text je z roku 2020"
+ ],
+ "chybi": [
+  "potvrzení, že na webu smíme ukazovat videa z kanálu Videoprávník a jak je řadit podle témat",
+  "reference a média: loga médií, kde Marek vystupoval, a další reference (souhlas se jménem)",
+  "materiály zdarma: checklisty, šablony, e-booky (soubory)",
+  "PDF ukázkové kapitoly knihy",
+  "e-mailingový nástroj pro newsletter (Ecomail / MailerLite / SmartEmailing…)",
+  "platební brána a soubory knihy (eBook, audio) pro prodej; případně distributor",
+  "rezervační systém (později)",
+  "popis služeb pro firmy a jednotlivce, formy a ceny (texty na webu jsou návrh ke kontrole)",
+  "odpovědi na FAQ (zčásti návrh ke kontrole)",
+  "aktuální údaj, kolik let praxe uvádět",
+  "odkazy na sítě (Facebook, LinkedIn, YouTube, Instagram)",
+  "obálka knihy ve vysokém rozlišení / 3D maketa (máme PNG 4500×5800)"
+ ]
+}

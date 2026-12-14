@@ -1,0 +1,21 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set titulek = 'Cashflow kalkulačka' %}
+{% set popis = 'Spočítejte, kolik peněz vám drží odběratelé a jak se bude vyvíjet účet firmy během roku.' %}
+{% block obsah %}
+{{ k.uvod('Cashflow kalkulačka', 'Zadejte pár čísel a uvidíte, jak se bude vyvíjet účet během roku. A o kolik líp by to vypadalo, kdyby vám lidé platili včas.') }}
+<section class="sekce kalkulacka kalkulacka--stranka" aria-label="Kalkulačka">
+  <div class="obal">{{ k.kalkulacka() }}</div>
+</section>
+<section class="sekce" aria-labelledby="dal-h">
+  <div class="obal dve">
+    <div class="text">
+      <h2 id="dal-h">Čísla vyšla hůř, než jste čekali?</h2>
+      <p>Kalkulačka počítá zjednodušeně a ukazuje směr, ne přesnou předpověď. Pokud vám ale vychází, že peníze dojdou dřív, než přijdou, stojí za to podívat se na splatnosti, ceny a smlouvy podrobněji.</p>
+      <p>Přesně o tom je moje kniha a&nbsp;konzultace pro firmy.</p>
+      <p><a class="tlacitko" href="{{ url('kontakt') }}">Domluvit konzultaci</a> &nbsp; <a class="odkaz-sipka" href="{{ url('knihy/jak-vylepsit-cashflow-firmy') }}">Kniha o cashflow</a></p>
+    </div>
+    <div class="foto foto--sire">{{ img('05321.jpg', alt='Marek Odrobina v šedém saku u okna', sizes='(min-width: 900px) 50vw, 100vw') }}</div>
+  </div>
+</section>
+{% endblock %}

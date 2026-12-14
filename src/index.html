@@ -1,0 +1,167 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set kniha = data.kniha.tituly[0] %}
+{% block body_trida %}je-domov{% endblock %}
+{% block obsah %}
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="obal hero__in">
+    <div class="hero__text">
+      <p class="stitek">Marek Odrobina · finanční zdraví firem i&nbsp;domácností</p>
+      <h1 id="hero-h">Dostaňte svůj účet do&nbsp;kondice.</h1>
+      <p class="hero__perex">Naučte se jednou provždy, jak nežít od výplaty k&nbsp;výplatě, jak dostávat zaplaceno tolik, kolik chcete, a&nbsp;jak se nebát faktur a&nbsp;složenek.</p>
+      <div class="hero__test" id="test">
+        <p class="hero__test-h">Jak na tom jsou vaše peníze? <span>Zkuste to hned.</span></p>
+        {{ k.test(pre='hero', hero=true) }}
+      </div>
+    </div>
+    <div class="hero__foto">
+      {{ img('05261.jpg', alt='Marek Odrobina s úsměvem u stolu s notebookem ve světlé kanceláři', sizes='(min-width: 1000px) 44vw, 100vw') }}
+      <a class="hero__kniha" href="{{ url('knihy/' ~ kniha.slug) }}">
+        <img src="{{ img_url(kniha.obalka, 640) }}" alt="" width="52" height="67" loading="lazy">
+        <span><small>Nová kniha</small>{{ kniha.nazev }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sekce cesty" aria-labelledby="cesty-h">
+  <div class="obal">
+    <div class="sekce__hlava">
+      <h2 id="cesty-h">Tři cesty k&nbsp;penězům v&nbsp;kondici</h2>
+      <p class="sekce__perex">Někdo si nejradši přečte knihu, jiný chce probrat svá čísla osobně. Vyberte si cestu, která vám sedí.</p>
+    </div>
+    <ul class="cesty__seznam">
+      <li class="cesta cesta--kniha">
+        <a href="#kniha" class="cesta__odkaz">
+          <span class="cesta__obraz cesta__obraz--kniha"><img src="{{ img_url(kniha.obalka, 640) }}" alt="Obálka knihy {{ kniha.nazev }}" width="640" height="825" loading="lazy"></span>
+          <span class="cesta__text">
+            <span class="cesta__titulek">Přečtěte si knihu</span>
+            <span class="cesta__popis">{{ kniha.nazev }}. Postup, se kterým si pohlídáte peníze ve firmě krok za krokem. E-kniha, audiokniha, nebo obojí.</span>
+            <span class="odkaz-sipka">Formáty a ceny</span>
+          </span>
+        </a>
+      </li>
+      <li class="cesta">
+        <a href="{{ url('kontakt') }}" class="cesta__odkaz">
+          <span class="cesta__obraz">{{ img('05321.jpg', alt='Marek Odrobina v šedém saku u okna', sizes='(min-width: 900px) 24vw, 90vw') }}</span>
+          <span class="cesta__text">
+            <span class="cesta__titulek">Probereme to spolu</span>
+            <span class="cesta__popis">Na konzultaci projdeme vaše čísla, smlouvy a ceny. Odnesete si konkrétní kroky, ne obecné rady.</span>
+            <span class="odkaz-sipka">Domluvit konzultaci</span>
+          </span>
+        </a>
+      </li>
+      <li class="cesta">
+        <a href="#kalkulacka" class="cesta__odkaz">
+          <span class="cesta__obraz">{{ img('05246.jpg', alt='Marek Odrobina pracuje na notebooku', sizes='(min-width: 900px) 24vw, 90vw') }}</span>
+          <span class="cesta__text">
+            <span class="cesta__titulek">Vyzkoušejte si sami</span>
+            <span class="cesta__popis">Test finančního zdraví, cashflow kalkulačka a&nbsp;ukázková kapitola knihy. Zdarma a&nbsp;bez registrace.</span>
+            <span class="odkaz-sipka">Spočítat cashflow</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sekce sekce--mlha sluzby-sekce" aria-labelledby="sluzby-h">
+  <div class="obal">
+    <div class="sekce__hlava">
+      <h2 id="sluzby-h">S čím Marek pomáhá</h2>
+      <p class="sekce__perex">Firmám i&nbsp;jednotlivcům. Vyberte, co se vás týká, a&nbsp;uvidíte situace, se kterými lidé za Markem nejčastěji přicházejí.</p>
+    </div>
+    {{ k.zalozky_sluzeb() }}
+  </div>
+</section>
+
+<section class="sekce kalk-sekce" id="kalkulacka" aria-labelledby="kalk-h">
+  <div class="obal">
+    <div class="sekce__hlava">
+      <h2 id="kalk-h">Kolik peněz vám drží odběratelé?</h2>
+      <p class="sekce__perex">Zadejte pár čísel a uvidíte, jak se bude vyvíjet účet během roku. A&nbsp;na&nbsp;kolik měsíců vám vydrží polštář, kdyby přestaly chodit platby.</p>
+    </div>
+    {{ k.kalkulacka() }}
+  </div>
+</section>
+
+<section class="sekce kniha" id="kniha" aria-labelledby="kniha-h">
+  <div class="obal kniha__in">
+    <div class="kniha__foto">{{ img('05082-kniha.jpg', alt='Marek Odrobina v šedém saku drží svou knihu Jak vylepšit cashflow firmy', sizes='(min-width: 1000px) 56vw, 100vw') }}</div>
+    <div class="kniha__text">
+      <p class="stitek">Kniha</p>
+      <h2 id="kniha-h">{{ kniha.nazev }}</h2>
+      <p class="kniha__podtitul">{{ kniha.podtitul }}</p>
+      <p class="kniha__perex">{{ kniha.perex }}</p>
+      {{ k.nakup(kniha) }}
+      <a class="odkaz-sipka" href="{{ url('knihy/' ~ kniha.slug) }}">Co v knize najdete</a>
+    </div>
+  </div>
+  <div class="obal">
+    <ul class="kniha__prinosy">{% for p in kniha.prinosy %}<li>{{ p }}</li>{% endfor %}</ul>
+    {{ k.kapitola_zdarma('kniha__zdarma') }}
+  </div>
+</section>
+
+<section class="marek" aria-labelledby="marek-h">
+  <div class="marek__in">
+    <div class="marek__foto">{{ img('04940.jpg', alt='Marek Odrobina v modrém saku před modrou zdí', sizes='(min-width: 900px) 45vw, 100vw') }}</div>
+    <div class="marek__text">
+      <p class="stitek stitek--svetly">O Markovi</p>
+      <h2 id="marek-h">{{ data.omne.titulek }}</h2>
+      <blockquote class="marek__citace"><p>{{ data.omne.citace }}</p></blockquote>
+      <p>{{ data.omne.proc }}</p>
+      <ul class="marek__naucte">{% for n in data.omne.naucte %}<li>{{ n }}</li>{% endfor %}</ul>
+      <a class="odkaz-sipka odkaz-sipka--svetly" href="{{ url('o-markovi') }}">Celý příběh</a>
+    </div>
+  </div>
+</section>
+
+<section class="sekce inspirace" aria-labelledby="insp-h">
+  <div class="obal">
+    <div class="sekce__hlava sekce__hlava--radek">
+      <h2 id="insp-h">Inspirace</h2>
+      <div class="filtry" data-filtry="#clanky-domov" role="group" aria-label="Filtrovat články podle tématu">
+        <button class="filtr" type="button" data-filtr="vse" aria-pressed="true">Vše</button>
+        {% for t in data.clanky.temata %}<button class="filtr" type="button" data-filtr="{{ t }}" aria-pressed="false">{{ t }}</button>{% endfor %}
+      </div>
+    </div>
+    <div class="inspirace__mrizka">
+      <div class="inspirace__clanky" id="clanky-domov">
+        {% for c in data.clanky.clanky[:6] %}{{ k.clanek_radek(c, velky=true, datum=false) }}{% endfor %}
+        <a class="odkaz-sipka" href="{{ url('blog') }}">Všechny články</a>
+      </div>
+      <aside class="inspirace__bok">
+        <div class="bok-blok bok-blok--tmavy">
+          <h3>Z kanálu {{ data.videa.kanal_nazev }}</h3>
+          <ul class="video-radky">
+            {% for v in data.videa.polozky[:3] %}{{ k.video_radek(v) }}{% endfor %}
+          </ul>
+          <a class="odkaz-sipka odkaz-sipka--svetla" href="{{ url('videa') }}">Všechna videa podle témat</a>
+        </div>
+        <div class="bok-blok">
+          <h3>Ukázková kapitola zdarma</h3>
+          <p>První kapitola knihy Jak vylepšit cashflow firmy. Pošleme vám ji e-mailem jako PDF.</p>
+          <a class="odkaz-sipka" href="{{ url('ke-stazeni') }}">Chci kapitolu</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sekce sekce--mlha reference" aria-labelledby="ref-h">
+  <div class="obal">
+    <h2 id="ref-h" class="reference__h">Co říkají lidé, se kterými Marek pracoval</h2>
+    {% for x in data.reference.reference %}
+    <figure class="reference__polozka">
+      <figcaption><b>{{ x.jmeno }}</b><span>{{ x.kdo }}</span></figcaption>
+      <blockquote><p>{{ x.text }}</p></blockquote>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+
+{{ k.newsletter() }}
+{{ k.zaver() }}
+{% endblock %}

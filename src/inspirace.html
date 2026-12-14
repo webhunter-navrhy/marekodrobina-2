@@ -1,0 +1,24 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set titulek = 'Inspirace' %}
+{% set popis = 'Články, videa a ukázková kapitola knihy zdarma – o penězích ve firmě i doma od Marka Odrobiny.' %}
+{% block obsah %}
+{{ k.uvod('Inspirace', 'Články, videa z kanálu Videoprávník a ukázková kapitola knihy. Pro chvíle, kdy chcete něco změnit, ale zatím na to jdete sami.') }}
+<section class="sekce" aria-label="Rozcestník">
+  <div class="obal">
+    <ul class="rozcestnik">
+      <li><a href="{{ url('blog') }}"><b>Blog</b><span>Články o cenách, fakturách, smlouvách, dluzích a penězích doma. {{ data.clanky.clanky|length }} článků.</span></a></li>
+      <li><a href="{{ url('videa') }}"><b>Videa</b><span>Videa z kanálu Videoprávník podle témat: {{ data.videa.temata|join(', ')|lower }}.</span></a></li>
+      <li><a href="{{ url('ke-stazeni') }}"><b>Zdarma ke stažení</b><span>Ukázková kapitola knihy Jak vylepšit cashflow firmy jako PDF.</span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="sekce" aria-labelledby="nove-h">
+  <div class="obal">
+    <h2 id="nove-h" class="sekce__h">Nejnovější články</h2>
+    <div class="blog-seznam">{% for c in data.clanky.clanky[:3] %}{{ k.clanek_radek(c, true) }}{% endfor %}</div>
+    <p><a class="odkaz-sipka" href="{{ url('blog') }}">Všechny články</a></p>
+  </div>
+</section>
+{{ k.newsletter() }}
+{% endblock %}

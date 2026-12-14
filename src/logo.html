@@ -1,0 +1,50 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set titulek = 'Návrh loga' %}
+{% set popis = 'Návrh loga Marek Odrobina: písmeno O s pírkem.' %}
+{% set noindex = True %}
+{% block obsah %}
+{{ k.uvod('Návrh loga', 'Písmeno O jako účet v kondici, pírko jako lehkost, se kterou se pak s penězi žije. Dvě varianty písma, každá pro světlé i tmavé pozadí.') }}
+<section class="sekce" aria-labelledby="sans-h">
+  <div class="obal">
+    <h2 id="sans-h" class="sekce__h">Varianta s bezpatkovým písmem <small>(použitá na webu)</small></h2>
+    <div class="logo-mrizka">
+      <div><div class="logo-dlazdice"><img src="{{ base }}logo/logo_sans_svetla_pruhledne.svg" alt="Logo, bezpatkové písmo, na světlém pozadí" width="420" height="155" loading="lazy"></div></div>
+      <div><div class="logo-dlazdice logo-dlazdice--tma"><img src="{{ base }}logo/logo_sans_tmava_pruhledne.svg" alt="Logo, bezpatkové písmo, na tmavém pozadí" width="420" height="155" loading="lazy"></div></div>
+      <div><div class="logo-dlazdice"><img src="{{ base }}logo/logo_sans_svetla_nadsebou_pruhledne.svg" alt="Logo nad sebou, bezpatkové písmo" width="300" height="220" loading="lazy"></div></div>
+      <div><div class="logo-dlazdice"><img src="{{ base }}logo/logo_sans_mono_pruhledne.svg" alt="Logo jednobarevné, bezpatkové písmo" width="420" height="155" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+<section class="sekce" aria-labelledby="serif-h">
+  <div class="obal">
+    <h2 id="serif-h" class="sekce__h">Varianta s patkovým písmem</h2>
+    <div class="logo-mrizka">
+      <div><div class="logo-dlazdice"><img src="{{ base }}logo/logo_serif_svetla_pruhledne.svg" alt="Logo, patkové písmo, na světlém pozadí" width="420" height="155" loading="lazy"></div></div>
+      <div><div class="logo-dlazdice logo-dlazdice--tma"><img src="{{ base }}logo/logo_serif_tmava_pruhledne.svg" alt="Logo, patkové písmo, na tmavém pozadí" width="420" height="155" loading="lazy"></div></div>
+      <div><div class="logo-dlazdice"><img src="{{ base }}logo/logo_serif_svetla_nadsebou_pruhledne.svg" alt="Logo nad sebou, patkové písmo" width="300" height="220" loading="lazy"></div></div>
+      <div><div class="logo-dlazdice"><img src="{{ base }}logo/logo_serif_mono_pruhledne.svg" alt="Logo jednobarevné, patkové písmo" width="420" height="155" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+<section class="sekce" aria-labelledby="ikona-h">
+  <div class="obal">
+    <h2 id="ikona-h" class="sekce__h">Ikona webu</h2>
+    <div class="logo-favicony">
+      <img src="{{ base }}logo/favicon-512.png" alt="Ikona 512 px" width="160" height="160" loading="lazy">
+      <img src="{{ base }}logo/favicon-180.png" alt="Ikona 180 px" width="90" height="90" loading="lazy">
+      <img src="{{ base }}logo/favicon-48.png" alt="Ikona 48 px" width="48" height="48" loading="lazy">
+      <img src="{{ base }}logo/favicon-32.png" alt="Ikona 32 px" width="32" height="32" loading="lazy">
+    </div>
+  </div>
+</section>
+<section class="sekce" aria-labelledby="viz-h">
+  <div class="obal">
+    <h2 id="viz-h" class="sekce__h">Vizitky</h2>
+    <div class="logo-mockupy">
+      <div>{{ img('vizitky-a.jpg', alt='Vizitky, varianta A', sizes='(min-width: 900px) 45vw, 100vw') }}<p class="logo-popis">Varianta A: logo a kontakt</p></div>
+      <div>{{ img('vizitky-b.jpg', alt='Vizitky, varianta B s fotkou', sizes='(min-width: 900px) 45vw, 100vw') }}<p class="logo-popis">Varianta B: zadní strana s fotkou</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

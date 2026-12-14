@@ -1,0 +1,44 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set c = polozka %}
+{% set titulek = c.titulek %}
+{% set popis = c.perex %}
+{% set jsonld = {"@context": "https://schema.org", "@type": "Article", "headline": c.titulek, "description": c.perex, "datePublished": c.datum, "inLanguage": "cs", "author": {"@type": "Person", "name": "Marek Odrobina"}}|tojson %}
+{% block obsah %}
+<article>
+  <header class="clanek-hlava">
+    <div class="obal">
+      <p class="drobek"><a href="{{ url('blog') }}">Blog</a></p>
+      <p class="clanek-radek__meta"><span>{{ c.tema }}</span> · <time datetime="{{ c.datum }}">{{ c.datum_cz }}</time> · {{ c.minut }} min čtení</p>
+      <h1>{{ c.titulek }}</h1>
+      {{ k.linka('uvod__linka') }}
+    </div>
+  </header>
+  <div class="clanek-telo">
+    <div class="obal">
+      <div class="text">
+        {% for b in c.bloky %}
+        {% if b.t == 'li' %}{% if loop.first or loop.previtem.t != 'li' %}<ul>{% endif %}<li>{{ b.text }}</li>{% if loop.last or loop.nextitem.t != 'li' %}</ul>{% endif %}
+        {% elif b.t == 'h' %}<h2>{{ b.text }}</h2>
+        {% else %}<p>{{ b.text }}</p>{% endif %}
+        {% endfor %}
+      </div>
+      <div class="clanek-paticka">
+        {{ k.znak() }}
+        <p><b>Marek Odrobina</b><br>advokát a autor knihy <a href="{{ url('knihy/jak-vylepsit-cashflow-firmy') }}">Jak vylepšit cashflow firmy</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+<section class="sekce" aria-labelledby="dalsi-h">
+  <div class="obal">
+    <h2 id="dalsi-h" class="sekce__h">Další články</h2>
+    {% set ostatni = data.clanky.clanky|rejectattr('slug', 'equalto', c.slug)|list %}
+    {% set stejne = ostatni|selectattr('tema', 'equalto', c.tema)|list %}
+    {% set jine = ostatni|rejectattr('tema', 'equalto', c.tema)|list %}
+    <div class="blog-seznam">{% for x in (stejne + jine)[:3] %}{{ k.clanek_radek(x, true) }}{% endfor %}</div>
+    <p><a class="odkaz-sipka" href="{{ url('blog') }}">Všechny články</a></p>
+  </div>
+</section>
+{{ k.newsletter() }}
+{% endblock %}

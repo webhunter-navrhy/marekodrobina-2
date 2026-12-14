@@ -1,0 +1,20 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set titulek = 'Videa' %}
+{% set popis = 'Videa Marka Odrobiny z kanálu Videoprávník: jak stanovit cenu, jak dostat zaplaceno a jak zlepšit cashflow.' %}
+{% block obsah %}
+{{ k.uvod('Videa', 'Krátce a k věci, z Markova kanálu Videoprávník. Vyberte si téma, které vás zrovna pálí.', drobek=('Inspirace', 'inspirace')) }}
+<section class="sekce" aria-label="Videa">
+  <div class="obal">
+    <div class="filtry" data-filtry="#videa" role="group" aria-label="Filtrovat podle tématu">
+      <button class="filtr" type="button" data-filtr="vse" aria-pressed="true">Vše</button>
+      {% for t in data.videa.temata %}<button class="filtr" type="button" data-filtr="{{ t }}" aria-pressed="false">{{ t }}</button>{% endfor %}
+    </div>
+    <div class="videa-mrizka" id="videa">
+      {% for v in data.videa.polozky %}{{ k.video_karta(v) }}{% endfor %}
+    </div>
+    <p class="videa-kanal">Další videa najdete na Markově kanálu <a class="odkaz-sipka" href="{{ data.videa.kanal }}" rel="noopener">{{ data.videa.kanal_nazev }} na YouTube</a></p>
+  </div>
+</section>
+{{ k.newsletter() }}
+{% endblock %}

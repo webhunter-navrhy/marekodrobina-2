@@ -1,0 +1,86 @@
+{
+ "slug": "marekodrobina-2",
+ "nazev": "Marek Odrobina",
+ "url": "https://webhunter-navrhy.github.io/marekodrobina-2/",
+ "base": "/marekodrobina-2/",
+ "lang": "cs",
+ "popis": "Marek Odrobina – autor knihy Jak vylepšit cashflow firmy. Pomáhá podnikatelům i jednotlivcům dostat peníze do kondice: ceny, faktury, neplatiči, rezerva.",
+ "navrh": true,
+ "domena": "",
+ "og_image": "05082-kniha.jpg",
+ "logo": "logo/logo_sans_svetla_web.svg",
+ "theme_color": "#FFFFFF",
+ "typ": "ProfessionalService",
+ "ico": "03461360",
+ "kontakt": {
+  "email": "jsem@marekodrobina.cz",
+  "telefon": "212 242 111",
+  "adresa": {
+   "ulice": "Revoluční 17",
+   "psc": "110 00",
+   "mesto": "Praha 1",
+   "zeme": "CZ"
+  }
+ },
+ "oteviraci_doba": [],
+ "sameas": [
+  "https://www.facebook.com/marekodrobina.cz"
+ ],
+ "cenove_rozpeti": "",
+ "formular": {
+  "endpoint": "",
+  "demo": true,
+  "predmet": "Poptávka konzultace z webu"
+ },
+ "nav": [
+  {
+   "text": "Služby",
+   "href": "sluzby",
+   "pod": [
+    {
+     "text": "Pro firmy",
+     "href": "sluzby-pro-firmy"
+    },
+    {
+     "text": "Pro jednotlivce",
+     "href": "sluzby-pro-jednotlivce"
+    }
+   ]
+  },
+  {
+   "text": "Knihy",
+   "href": "knihy"
+  },
+  {
+   "text": "Inspirace",
+   "href": "inspirace",
+   "pod": [
+    {
+     "text": "Blog",
+     "href": "blog"
+    },
+    {
+     "text": "Videa",
+     "href": "videa"
+    },
+    {
+     "text": "Zdarma ke stažení",
+     "href": "ke-stazeni"
+    }
+   ]
+  },
+  {
+   "text": "O Markovi",
+   "href": "o-markovi"
+  },
+  {
+   "text": "Kontakt",
+   "href": "kontakt"
+  }
+ ],
+ "provozovatel": "2Marks s.r.o.",
+ "cta": {
+  "text": "Domluvit konzultaci",
+  "href": "kontakt"
+ }
+}

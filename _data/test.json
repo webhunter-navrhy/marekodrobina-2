@@ -1,0 +1,126 @@
+{
+ "pozn": "Orientační test, nic neukládá. Otázky a vyhodnocení jsou návrh ke kontrole.",
+ "firmy": {
+  "nazev": "Firma",
+  "otazky": [
+   {
+    "q": "Víte dnes, kolik peněz bude mít firma na účtu za měsíc?",
+    "a": [
+     "Ano, mám přehled na týdny dopředu",
+     "Zhruba tuší",
+     "Nevím, uvidím"
+    ]
+   },
+   {
+    "q": "Kolik faktur vám odběratelé platí po splatnosti?",
+    "a": [
+     "Skoro žádnou",
+     "Asi každou pátou",
+     "Třetinu a víc"
+    ]
+   },
+   {
+    "q": "Kdy jste naposledy zdražili?",
+    "a": [
+     "Letos",
+     "Před pár lety",
+     "Nepamatuju se"
+    ]
+   },
+   {
+    "q": "Máte rezervu na 3 měsíce provozu bez příjmů?",
+    "a": [
+     "Ano",
+     "Na měsíc, dva",
+     "Ne"
+    ]
+   },
+   {
+    "q": "Prověřujete nové obchodní partnery a máte s nimi písemnou smlouvu?",
+    "a": [
+     "Vždy",
+     "Jen u velkých zakázek",
+     "Spoléhám na slovo"
+    ]
+   },
+   {
+    "q": "Víte, kolik vám vynáší jednotlivé zakázky nebo produkty?",
+    "a": [
+     "Ano, přesně",
+     "Odhadem",
+     "Ne"
+    ]
+   }
+  ]
+ },
+ "jednotlivci": {
+  "nazev": "Já",
+  "otazky": [
+   {
+    "q": "Zbývají vám na konci měsíce peníze?",
+    "a": [
+     "Ano, pravidelně",
+     "Někdy",
+     "Spíš ne"
+    ]
+   },
+   {
+    "q": "Kdyby přišel nečekaný výdaj 50 000 Kč, zaplatíte ho?",
+    "a": [
+     "Bez problému",
+     "Bolelo by to",
+     "Nezaplatím"
+    ]
+   },
+   {
+    "q": "Víte, kolik měsíčně utratíte za běžné věci?",
+    "a": [
+     "Ano",
+     "Zhruba",
+     "Ne"
+    ]
+   },
+   {
+    "q": "Máte splátky, které vás trápí?",
+    "a": [
+     "Žádné",
+     "Pár menších",
+     "Ano, tíží mě"
+    ]
+   },
+   {
+    "q": "Odkládáte si pravidelně část příjmu stranou?",
+    "a": [
+     "Ano, automaticky",
+     "Když něco zbude",
+     "Ne"
+    ]
+   },
+   {
+    "q": "Jak se cítíte, když otevřete výpis z účtu?",
+    "a": [
+     "V klidu",
+     "Nervózně",
+     "Radši ho neotvírám"
+    ]
+   }
+  ]
+ },
+ "vysledky": [
+  {
+   "od": 0,
+   "nazev": "V kondici",
+   "text": "Peníze máte pod kontrolou. Konzultace se hodí, když chcete růst nebo si ověřit, že na nic nezapomínáte."
+  },
+  {
+   "od": 5,
+   "nazev": "Stojí za prohlídku",
+   "text": "Základ máte, ale pár míst propouští peníze. Většinou stačí několik jednoduchých změn – v ceně, fakturaci nebo zvycích."
+  },
+  {
+   "od": 9,
+   "nazev": "Potřebuje léčbu",
+   "text": "Peníze vám utíkají víc, než je zdrávo. Dobrá zpráva: příčiny bývají z velké části stejné a dají se odstranit. Začněme konzultací."
+  }
+ ]
+}

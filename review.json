@@ -1,0 +1,17 @@
+{
+  "znamka": 7,
+  "slabiny": [
+    "Sekce S čím Marek pomáhá (PC buňka 4–5) je pořád neopravená. Popisy služeb vpravo (Rozbor toku peněz, Ceny a jak si o ně říct, Neplatiči a smlouvy, Přednášky a workshopy) mají dál asi 12–13 px, jsou šedé a stojí v úzkém sloupci o 35–40 znacích na řádek. Podotázky vlevo (Kam se ztrácí peníze…, Bojíte se zdražit…, Odběratelé platí pozdě…) jsou jen o málo větší. Oprava: otázky dát jako h3 v 20–22 px, popisy služeb v 16–17 px v barvě #143A5E a pravý sloupec rozšířit na úkor levého, aby měl řádek 60–70 znaků.",
+    "Inspirace, úryvky článků (PC buňka 11–12): perexy pod nadpisy (Doba je zlá, Kamile; Blbý klient s debilní zakázkou?; Těžko na cvičišti…) jsou pořád drobný šedý text kolem 12–13 px. Na PC jsou proti nadpisům skoro nečitelné. Oprava: perex dát v 16 px v barvě #143A5E s řádkováním 1,55 a zkrátit ho na 2–3 řádky. Štítek kategorie a údaj o délce čtení můžou zůstat malé.",
+    "Přechod z hero do sekce Tři cesty (PC buňka 1–2): kvíz v hero je na 1440 px uříznutý pod ohybem obrazovky, takže je vidět jen první volba. Pod kvízem pak zůstává asi 150 px prázdné bílé plochy, než přijde nadpis Tři cesty. Oprava: kartu kvízu zkrátit, aby se celá první otázka se všemi třemi volbami vešla do první obrazovky, a mezeru nad sekcí Tři cesty stáhnout na stejný krok, jaký mají ostatní sekce (asi 96–120 px)."
+  ],
+  "zavazne": [],
+  "silne": [
+    "Obě minulé závažné výtky jsou vyřešené. Tmavý seznam Zdarma ke stažení se smyšlenými materiály zmizel, zůstala jen Ukázková kapitola. Box Videoprávník teď ukazuje skutečná videa z Markova YouTube kanálu (_data/videa.json: reálná ID, názvy a náhledy), takže odkaz už nevede do prázdna a zmínka „nebo video“ u newsletteru je pravdivá.",
+    "Brand sedí: logo „O s pírkem“ je vlevo v hlavičce a paleta se drží odstínů modré z briefu bez žluté. Web používá jen klientovy vlastní fotky z brand focení a vyretušovanou knihu, která na fotkách vypadá přirozeně.",
+    "Koncept stojí na nápadu „účet do kondice“ a je vidět napříč webem: test finančního zdraví hned v hero, interaktivní kalkulačka polštáře od odběratelů, kniha s cenami z briefu a skutečné články a reference (Táňa, Jirka, Lýdie). Není to generická šablona.",
+    "Na mobilu je pořadí obsahu logické a nic nepřetéká (QA hlásí 0 přetečení na 360 i 390 px). Tlačítka mají plnou šířku a patička obsahuje e-mail i CTA ke konzultaci."
+  ],
+  "verdikt": "Obě závažné vady obsahu jsou opravené a web už neslibuje nic, co klient nemá. Pod 8 ho drží jen dvakrát nevyřízená typografie v sekci S čím Marek pomáhá a v perexech článků v Inspiraci; po zvětšení a ztmavení těchto textů je to práce k odeslání.",
+  "_hash": "7284b53a290b7caa6cfdf87d271b453774a1b901"
+}

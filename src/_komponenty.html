@@ -1,0 +1,264 @@
+{# Sdílené kousky webu B „Kondice“ – bílá, groteska, živá čísla #}
+
+{% macro zahlavi(cislo, nazev) -%}
+<p class="stitek">{{ nazev }}</p>
+{%- endmacro %}
+
+{# Krátká čárka pod nadpisem – „ručička“, která se při zobrazení natáhne #}
+{% macro linka(cls='') -%}
+<span class="linka {{ cls }}" aria-hidden="true"></span>
+{%- endmacro %}
+
+{% macro znak(cls='', svetly=false) -%}
+<img class="znak {{ cls }}" src="{{ base }}logo/{{ 'znak_tmava_pruhledne.svg' if svetly else 'znak_svetla_pruhledne.svg' }}" alt="" width="64" height="64" loading="lazy" aria-hidden="true">
+{%- endmacro %}
+
+{# ---------- Test finančního zdraví ----------
+   pre = předpona jmen (test smí být na stránce víckrát), hero = kompaktní verze do úvodu #}
+{% macro test(cls='', pre='t', hero=false) -%}
+{% set t = data.test %}
+<div class="test {{ cls }}{% if hero %} test--hero{% endif %}" data-test>
+  <div class="test__hlava">
+    <p class="test__postup" aria-live="polite"><span data-postup>Otázka 1 z {{ t.firmy.otazky|length }}</span></p>
+    <div class="test__prepinac" role="radiogroup" aria-label="Pro koho je test">
+      <label><input type="radio" name="{{ pre }}-sada" value="firmy" checked><span>{{ t.firmy.nazev }}</span></label>
+      <label><input type="radio" name="{{ pre }}-sada" value="jednotlivci"><span>{{ t.jednotlivci.nazev }}</span></label>
+    </div>
+  </div>
+  {% for klic in ('firmy', 'jednotlivci') %}
+  <form class="test__sada" data-sada="{{ klic }}" {% if not loop.first %}hidden{% endif %} novalidate>
+    <div class="test__pruh" aria-hidden="true"><span data-pruh></span></div>
+    {% for o in t[klic].otazky %}
+    {% set qi = loop.index0 %}
+    <fieldset class="test__otazka" data-otazka="{{ qi }}" {% if not loop.first %}hidden{% endif %}>
+      <legend>{{ o.q }}</legend>
+      <div class="test__odpovedi">
+      {% for a in o.a %}
+        <label class="test__odpoved"><input type="radio" name="{{ pre }}-{{ klic }}-{{ qi }}" value="{{ loop.index0 }}"><span>{{ a }}</span></label>
+      {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+    <div class="test__vysledek" data-vysledek hidden tabindex="-1">
+      <p class="test__skore"><span data-skore-nazev></span></p>
+      <p data-skore-text></p>
+      <div class="test__akce">
+        <a class="tlacitko" href="{{ url('kontakt') }}">Domluvit konzultaci</a>
+        <button class="odkaz-tlacitko" type="button" data-znovu>Projít test znovu</button>
+      </div>
+    </div>
+    <div class="test__navigace">
+      <button class="odkaz-tlacitko" type="button" data-zpet hidden>← Předchozí otázka</button>
+    </div>
+  </form>
+  {% endfor %}
+  <script type="application/json" data-vysledky>{{ t.vysledky|tojson }}</script>
+  <p class="test__pozn">{% if hero %}Šest otázek, dvě minuty. {% endif %}Orientační test, nic neukládá ani neodesílá.</p>
+</div>
+{%- endmacro %}
+
+{# ---------- Cashflow kalkulačka s „polštářem“ ---------- #}
+{% macro kalkulacka(cls='') -%}
+<div class="kalk {{ cls }}" data-kalk>
+  <form class="kalk__vstupy" novalidate>
+    <label class="kalk__pole"><span>Kolik je dnes na účtu</span>
+      <span class="kalk__vstup"><input type="text" inputmode="numeric" name="zustatek" value="250 000" autocomplete="off"><i>Kč</i></span></label>
+    <label class="kalk__pole"><span>Měsíční tržby (fakturujete)</span>
+      <span class="kalk__vstup"><input type="text" inputmode="numeric" name="prijmy" value="400 000" autocomplete="off"><i>Kč</i></span></label>
+    <label class="kalk__pole"><span>Měsíční výdaje (mzdy, nájem, materiál…)</span>
+      <span class="kalk__vstup"><input type="text" inputmode="numeric" name="vydaje" value="380 000" autocomplete="off"><i>Kč</i></span></label>
+    <label class="kalk__pole"><span>Splatnost vašich faktur</span>
+      <span class="kalk__vstup"><input type="text" inputmode="numeric" name="splatnost" value="30" autocomplete="off"><i>dní</i></span></label>
+    <label class="kalk__pole kalk__pole--posuvnik"><span>Kolik faktur přijde o&nbsp;měsíc později <output data-out="pozde">20 %</output></span>
+      <input type="range" name="pozde" min="0" max="80" step="5" value="20"></label>
+  </form>
+  <div class="kalk__vysledky" aria-live="polite">
+    <div class="kalk__polstar">
+      <p class="kalk__polstar-h">Váš polštář: bez příjmů vydržíte</p>
+      <p class="kalk__polstar-cislo" data-out="rezerva">0,7 měsíce</p>
+      <div class="polstar" data-polstar aria-hidden="true">
+        {% for m in range(12) %}<span><i></i></span>{% endfor %}
+      </div>
+      <p class="polstar__osa" aria-hidden="true"><span>0</span><span>3 měsíce = zdravé minimum</span><span>12</span></p>
+    </div>
+    <dl class="kalk__cisla">
+      <div><dt>Měsíčně vám zůstane</dt><dd data-out="cf">20 000 Kč</dd></div>
+      <div><dt>Peníze, které dluží odběratelé</dt><dd data-out="pohl">480 000 Kč</dd></div>
+    </dl>
+    <figure class="kalk__graf">
+      <svg viewBox="-40 0 640 262" role="img" aria-labelledby="kalk-popis" data-graf>
+        <title id="kalk-popis">Zůstatek na účtu na 12 měsíců dopředu</title>
+        <g class="kalk__mrizka" data-mrizka></g>
+        <line class="kalk__nula" x1="40" x2="590" data-nula/>
+        <path class="kalk__krivka kalk__krivka--lepsi" data-lepsi pathLength="1"/>
+        <path class="kalk__krivka" data-krivka pathLength="1"/>
+        <g class="kalk__osa" data-osa></g>
+      </svg>
+      <figcaption>
+        <span class="kalk__legenda"><i class="l1"></i>Zůstatek na účtu, jak to jde dnes</span>
+        <span class="kalk__legenda"><i class="l2"></i>Kdyby odběratelé platili do 14 dní a&nbsp;včas</span>
+      </figcaption>
+    </figure>
+    <p class="kalk__verdikt" data-verdikt></p>
+    <p class="kalk__pozn">Orientační výpočet: počítá s&nbsp;rovnoměrnými tržbami a&nbsp;výdaji. Nic se neukládá.</p>
+  </div>
+</div>
+{%- endmacro %}
+
+{# ---------- Nákup knihy: formáty jako přepínač ---------- #}
+{% macro nakup(kniha, cls='') -%}
+<form class="nakup {{ cls }}" data-nakup novalidate>
+  <fieldset class="nakup__prepinac">
+    <legend class="nakup__legenda">Vyberte formát</legend>
+    {% for f in kniha.formaty %}
+    <label class="nakup__format{% if f.get("doporuceno") %} je-doporuceny{% endif %}">
+      <input type="radio" name="format" value="{{ f.id }}" data-cena="{{ f.cena }}"{% if f.get("doporuceno") %} checked{% endif %}>
+      <span class="nakup__nazev">{{ f.nazev }}</span>
+      <span class="nakup__cena"><b>{{ f.cena }} Kč</b> <s>{{ f.puvodni }} Kč</s></span>
+      <span class="nakup__pro">{% if f.get("doporuceno") %}<em>Nejvýhodnější · </em>{% endif %}{{ f.pro }}</span>
+    </label>
+    {% endfor %}
+  </fieldset>
+  <div class="nakup__radek">
+    <button class="tlacitko tlacitko--velke" type="submit" data-koupit>Koupit za <span data-cena-btn>{% for f in kniha.formaty if f.get('doporuceno') %}{% if loop.first %}{{ f.cena }}{% endif %}{% endfor %}</span> Kč</button>
+    <p class="nakup__pozn">{{ kniha.pozn_cena }} Po zaplacení přijde odkaz ke stažení na e-mail.</p>
+  </div>
+  <p class="hlaska" data-hlaska hidden role="status">Ukázka nákupu: platební bránu napojíme po spuštění webu.</p>
+</form>
+{%- endmacro %}
+
+{# ---------- Formulář s e-mailem (kapitola zdarma, materiály) ---------- #}
+{% macro email_form(tlacitko, hlaska, cls='', id='') -%}
+<form class="emailform {{ cls }}" data-demo-form novalidate>
+  <label class="sr" for="em-{{ id }}">Váš e-mail</label>
+  <input id="em-{{ id }}" type="email" name="email" placeholder="váš@email.cz" autocomplete="email" required>
+  <input class="past" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="tlacitko" type="submit">{{ tlacitko }}</button>
+  <p class="hlaska" data-hlaska hidden role="status">{{ hlaska }}</p>
+</form>
+{%- endmacro %}
+
+{% macro kapitola_zdarma(cls='') -%}
+<div class="zdarma {{ cls }}">
+  <div class="zdarma__text">
+    <h3>Ukázková kapitola zdarma</h3>
+    <p>Nejste si jistí? Přečtěte si první kapitolu. Pošleme vám ji e-mailem jako PDF.</p>
+  </div>
+  {{ email_form('Poslat kapitolu', 'Ukázka formuláře: nic se neodesílá. Po spuštění webu kapitola přijde e-mailem.', id='kap-' ~ cls|replace(' ', '')) }}
+</div>
+{%- endmacro %}
+
+{# ---------- Newsletter ---------- #}
+{% macro newsletter(id='nl') -%}
+<section class="newsletter" aria-labelledby="{{ id }}-h">
+  <div class="obal newsletter__in">
+    <div class="newsletter__text">
+      <h2 id="{{ id }}-h">Dopis o&nbsp;penězích</h2>
+      <p>Jednou za čas krátký e-mail: příběh z&nbsp;praxe, jedna rada, nový článek nebo video. Vyberte si, co vás zajímá.</p>
+    </div>
+    <form class="newsletter__form" data-demo-form novalidate>
+      <div class="volba" role="radiogroup" aria-label="Co vás zajímá">
+        <label><input type="radio" name="{{ id }}-tema" value="firma" checked><span>Firma</span></label>
+        <label><input type="radio" name="{{ id }}-tema" value="osobni"><span>Osobní finance</span></label>
+        <label><input type="radio" name="{{ id }}-tema" value="oboji"><span>Obojí</span></label>
+      </div>
+      <div class="newsletter__radek">
+        <label class="sr" for="{{ id }}-email">Váš e-mail</label>
+        <input id="{{ id }}-email" type="email" name="email" placeholder="váš@email.cz" autocomplete="email" required>
+        <input class="past" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="tlacitko" type="submit">Odebírat</button>
+      </div>
+      <p class="newsletter__pozn">Odhlásit se můžete jedním klikem v&nbsp;každém e-mailu.</p>
+      <p class="hlaska" data-hlaska hidden role="status">Ukázka formuláře: nic se neodesílá. Po spuštění webu napojíme e-mailingový nástroj.</p>
+    </form>
+  </div>
+</section>
+{%- endmacro %}
+
+{# ---------- Článek v seznamu ---------- #}
+{% macro clanek_radek(c, velky=false, datum=true) -%}
+<article class="clanek-radek{% if velky %} clanek-radek--velky{% endif %}" data-tema="{{ c.tema }}">
+  <p class="clanek-radek__meta"><span>{{ c.tema }}</span>{% if datum %}<time datetime="{{ c.datum }}">{{ c.datum_cz }}</time>{% endif %}</p>
+  <h3><a href="{{ url('blog/' ~ c.slug) }}">{{ c.titulek }}</a></h3>
+  {% if velky %}<p>{{ c.perex }}</p>{% endif %}
+  <p class="clanek-radek__cas">{{ c.minut }} min čtení</p>
+</article>
+{%- endmacro %}
+
+{# ---------- Závěrečná výzva ---------- #}
+{% macro zaver(nadpis='Pojďme se podívat na vaše peníze', text='Napište, co řešíte. Domluvíme si konzultaci a odnesete si konkrétní kroky, ne obecné rady.') -%}
+<section class="zaver" aria-labelledby="zaver-h">
+  <div class="obal zaver__in">
+    <div class="zaver__text">
+      <h2 id="zaver-h">{{ nadpis }}</h2>
+      <p>{{ text }}</p>
+      <div class="zaver__akce">
+        <a class="tlacitko tlacitko--velke" href="{{ url('kontakt') }}">Domluvit konzultaci</a>
+        <a class="odkaz-sipka" href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a>
+      </div>
+    </div>
+    <div class="zaver__foto">{{ img('05233.jpg', alt='Marek Odrobina se šálkem kávy u okna', sizes='(min-width: 900px) 46vw, 100vw', eager=false) }}</div>
+  </div>
+</section>
+{%- endmacro %}
+
+{# ---------- Úvod podstránky ---------- #}
+{% macro uvod(nadpis, perex='', drobek=none, cls='') -%}
+<header class="uvod {{ cls }}">
+  <div class="obal uvod__in">
+    <div class="uvod__hlava">
+      {% if drobek %}<p class="drobek"><a href="{{ url(drobek[1]) }}">{{ drobek[0] }}</a></p>{% endif %}
+      <h1>{{ nadpis }}</h1>
+    </div>
+    {% if perex %}<p class="uvod__perex">{{ perex }}</p>{% endif %}
+  </div>
+</header>
+{%- endmacro %}
+
+{# ---------- Záložky služeb Firmy / Jednotlivci ---------- #}
+{% macro zalozky_sluzeb() -%}
+{% set s = data.sluzby %}
+<div class="zalozky" data-zalozky>
+  <div class="zalozky__lista" role="tablist" aria-label="Pro koho">
+    {% for klic in ('firmy', 'jednotlivci') %}
+    <button class="zalozky__tlac" role="tab" type="button" id="zal-{{ klic }}" aria-controls="pan-{{ klic }}" aria-selected="{{ 'true' if loop.first else 'false' }}" {% if not loop.first %}tabindex="-1"{% endif %}>{{ s[klic].nazev }}</button>
+    {% endfor %}
+  </div>
+  {% for klic, href, foto, alt in (('firmy', 'sluzby-pro-firmy', '05030.jpg', 'Marek Odrobina v šedém saku na kožené sedačce'), ('jednotlivci', 'sluzby-pro-jednotlivce', '05107.jpg', 'Marek Odrobina ve svetru se šálkem kávy')) %}
+  {% set sl = s[klic] %}
+  <div class="zalozky__panel" role="tabpanel" id="pan-{{ klic }}" aria-labelledby="zal-{{ klic }}" tabindex="0" {% if not loop.first %}hidden{% endif %}>
+    <div class="zalozky__foto">{{ img(foto, alt=alt, sizes='(min-width: 900px) 30vw, 90vw') }}</div>
+    <div class="zalozky__obsah">
+      <h3 class="zalozky__titulek">{{ sl.titulek }}</h3>
+      <p class="zalozky__perex">{{ sl.perex }}</p>
+      <ul class="problemy">
+        {% for p in sl.polozky %}
+        <li><p class="problemy__otazka">{{ p.otazka }}</p><p class="problemy__nazev">{{ p.nazev }}</p><p class="problemy__text">{{ p.text }}</p></li>
+        {% endfor %}
+      </ul>
+      <a class="odkaz-sipka" href="{{ url(href) }}">Vše o&nbsp;službách {{ sl.nazev|lower }}</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro video_karta(v, uroven=2, sizes='(max-width: 560px) 100vw, (max-width: 900px) 50vw, 440px') -%}
+<article class="video-karta" data-tema="{{ v.tema }}">
+  <a class="video-karta__plocha" href="https://www.youtube.com/watch?v={{ v.id }}" data-video="{{ v.id }}" aria-label="Přehrát video: {{ v.nazev }}">
+    {{ img(v.nahled, '', sizes=sizes, eager=false) }}
+    <span class="video-karta__hrat" aria-hidden="true"></span>
+  </a>
+  <p class="video-karta__meta">{{ v.tema }} · <time datetime="{{ v.datum }}">{{ v.datum_cz }}</time></p>
+  <h{{ uroven }} class="video-karta__nazev">{{ v.nazev }}</h{{ uroven }}>
+</article>
+{%- endmacro %}
+
+{% macro video_radek(v) -%}
+<li class="video-radek">
+  <a class="video-radek__odkaz" href="https://www.youtube.com/watch?v={{ v.id }}" rel="noopener">
+    <span class="video-radek__nahled">{{ img(v.nahled, '', sizes='160px', eager=false) }}</span>
+    <span class="video-radek__text"><b>{{ v.nazev }}</b><span>{{ v.tema }}</span></span>
+  </a>
+</li>
+{%- endmacro %}

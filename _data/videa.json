@@ -1,0 +1,83 @@
+{
+ "kanal": "https://www.youtube.com/@marekodrobina",
+ "kanal_nazev": "Videoprávník",
+ "temata": [
+  "Cashflow",
+  "Ceny",
+  "Jak dostat zaplaceno"
+ ],
+ "polozky": [
+  {
+   "id": "c5a5TmPqTfY",
+   "nazev": "Jak dostat zaplaceno: dokumenty, které musí mít každý podnikatel v pořádku",
+   "tema": "Jak dostat zaplaceno",
+   "datum": "2025-03-28",
+   "nahled": "yt-c5a5TmPqTfY.jpg",
+   "datum_cz": "28. března 2025"
+  },
+  {
+   "id": "UD_-DZm98eY",
+   "nazev": "Jak a kdy zvýšit cenu svých služeb bez ztráty klientů",
+   "tema": "Ceny",
+   "datum": "2025-03-20",
+   "nahled": "yt-UD_-DZm98eY.jpg",
+   "datum_cz": "20. března 2025"
+  },
+  {
+   "id": "1t0L_7y4EWU",
+   "nazev": "Jak správně stanovit cenu: chyby, které vás stojí peníze",
+   "tema": "Ceny",
+   "datum": "2025-03-05",
+   "nahled": "yt-1t0L_7y4EWU.jpg",
+   "datum_cz": "5. března 2025"
+  },
+  {
+   "id": "C3F9nRhxJ90",
+   "nazev": "Proč jsou začátky roku pro podnikatele finančně náročné a jak to zvládnout",
+   "tema": "Cashflow",
+   "datum": "2025-02-20",
+   "nahled": "yt-C3F9nRhxJ90.jpg",
+   "datum_cz": "20. února 2025"
+  },
+  {
+   "id": "P9U26Ln-X2A",
+   "nazev": "Jak se zbavit klientů, kteří nezaplatí",
+   "tema": "Jak dostat zaplaceno",
+   "datum": "2025-02-13",
+   "nahled": "yt-P9U26Ln-X2A.jpg",
+   "datum_cz": "13. února 2025"
+  },
+  {
+   "id": "cQ8U4QiYrxs",
+   "nazev": "Proč a jak si říkat o zálohy",
+   "tema": "Jak dostat zaplaceno",
+   "datum": "2025-02-06",
+   "nahled": "yt-cQ8U4QiYrxs.jpg",
+   "datum_cz": "6. února 2025"
+  },
+  {
+   "id": "ojkE2DUecq0",
+   "nazev": "„Tajemství“ úspěšného vymáhání peněz",
+   "tema": "Jak dostat zaplaceno",
+   "datum": "2025-01-31",
+   "nahled": "yt-ojkE2DUecq0.jpg",
+   "datum_cz": "31. ledna 2025"
+  },
+  {
+   "id": "WlmA1svrSp8",
+   "nazev": "5 silných nástrojů na zlepšení cashflow",
+   "tema": "Cashflow",
+   "datum": "2025-01-22",
+   "nahled": "yt-WlmA1svrSp8.jpg",
+   "datum_cz": "22. ledna 2025"
+  },
+  {
+   "id": "uns9s_DkbXg",
+   "nazev": "Co je pro podnikatele lepší než bitcoin a AI?",
+   "tema": "Cashflow",
+   "datum": "2025-01-22",
+   "nahled": "yt-uns9s_DkbXg.jpg",
+   "datum_cz": "22. ledna 2025"
+  }
+ ]
+}

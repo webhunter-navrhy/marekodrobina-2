@@ -1,0 +1,17 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set titulek = 'Blog' %}
+{% set popis = 'Články Marka Odrobiny o podnikání, smlouvách, dluzích a penězích doma.' %}
+{% block obsah %}
+{{ k.uvod('Blog', 'Píšu o tom, co vidím u podnikatelů i v rodinách: kde se ztrácejí peníze a jak je dostat zpátky.', drobek=('Inspirace', 'inspirace')) }}
+<section class="sekce" aria-label="Články">
+  <div class="obal">
+    <div class="filtry" data-filtry="#clanky" role="group" aria-label="Filtrovat podle tématu">
+      <button class="filtr" type="button" data-filtr="vse" aria-pressed="true">Vše</button>
+      {% for t in data.clanky.temata %}<button class="filtr" type="button" data-filtr="{{ t }}" aria-pressed="false">{{ t }}</button>{% endfor %}
+    </div>
+    <div class="blog-seznam" id="clanky">{% for c in data.clanky.clanky %}{{ k.clanek_radek(c, true) }}{% endfor %}</div>
+  </div>
+</section>
+{{ k.newsletter() }}
+{% endblock %}

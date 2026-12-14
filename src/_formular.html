@@ -1,0 +1,17 @@
+{# Kontaktní formulář. Endpoint a demo režim z _data/site.json (formular.endpoint, formular.demo). #}
+<form class="formular" method="post" {% if site.formular.endpoint and not site.formular.demo %}action="{{ site.formular.endpoint }}"{% endif %} data-endpoint="{{ site.formular.endpoint }}" data-demo="{{ 1 if site.formular.demo or not site.formular.endpoint else 0 }}">
+  <div class="volba" role="radiogroup" aria-label="Píšete za">
+    <label><input type="radio" name="za" value="firma" checked><span>Za firmu</span></label>
+    <label><input type="radio" name="za" value="jednotlivec"><span>Sám za sebe</span></label>
+  </div>
+  <div class="dvojice">
+    <label>Jméno <input name="jmeno" autocomplete="name" required></label>
+    <label>E-mail <input name="email" type="email" autocomplete="email" required></label>
+  </div>
+  <label>Telefon (nepovinné) <input name="telefon" type="tel" autocomplete="tel"></label>
+  <label>S čím vám můžu pomoct? <textarea name="zprava" rows="5" required></textarea></label>
+  <div class="past" aria-hidden="true"><label>Nevyplňovat <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+  <input type="hidden" name="_subject" value="{{ site.formular.predmet }}">
+  <button type="submit" class="tlacitko">Odeslat zprávu</button>
+  <p class="formular-stav" role="status" aria-live="polite"></p>
+</form>

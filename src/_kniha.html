@@ -1,0 +1,44 @@
+{% extends "_base.html" %}
+{% import "_komponenty.html" as k with context %}
+{% set t = polozka %}
+{% set titulek = t.nazev %}
+{% set popis = t.popis %}
+{% set ns = namespace(o=[]) %}{% for f in t.formaty %}{% set ns.o = ns.o + [{"@type": "Offer", "name": f.nazev, "price": f.cena, "priceCurrency": "CZK"}] %}{% endfor %}
+{% set jsonld = {"@context": "https://schema.org", "@type": "Book", "name": t.nazev, "author": {"@type": "Person", "name": "Marek Odrobina"}, "inLanguage": "cs", "description": t.popis, "offers": ns.o}|tojson %}
+{% block obsah %}
+{{ k.uvod(t.nazev, t.podtitul, drobek=('Knihy', 'knihy'), cls='uvod--kniha') }}
+<section class="sekce" aria-labelledby="koupit-h">
+  <div class="obal dve kniha-detail">
+    <div class="lepi"><img class="kniha-detail__obalka" src="{{ img_url(t.obalka, 640) }}" alt="Obálka knihy {{ t.nazev }}" width="640" height="825" loading="eager" fetchpriority="high"></div>
+    <div>
+      <div class="text">
+        <p>{{ t.perex }}</p>
+        <p>{{ t.popis }}</p>
+        <h2>Co vám kniha dá</h2>
+        <ul>{% for p in t.prinosy %}<li>{{ p }}</li>{% endfor %}</ul>
+        <h2 id="koupit-h">Vyberte si formát</h2>
+      </div>
+      {{ k.nakup(t, 'kniha-detail__nakup') }}
+    </div>
+  </div>
+</section>
+<section class="sekce" aria-labelledby="kroky-h">
+  <div class="obal">
+    <h2 id="kroky-h" class="sekce__h">Čtyři kroky ke zdravému toku peněz</h2>
+    <ol class="kroky">{% for x in t.kroky %}<li><h3>{{ x.nazev }}</h3><p>{{ x.text }}</p></li>{% endfor %}</ol>
+  </div>
+</section>
+<section class="sekce" aria-labelledby="autor-h">
+  <div class="obal dve dve--obracene">
+    <div class="text">
+      <h2 id="autor-h">O autorovi</h2>
+      <p>{{ data.omne.perex }}</p>
+      <p><a class="odkaz-sipka" href="{{ url('o-markovi') }}">Markův příběh</a></p>
+    </div>
+    <div class="foto foto--vyska">{{ img('04879-kniha.jpg', alt='Marek Odrobina se svou knihou', sizes='(min-width: 900px) 45vw, 100vw') }}</div>
+  </div>
+</section>
+<section class="sekce sekce--mlha" aria-label="Ukázková kapitola">
+  <div class="obal">{{ k.kapitola_zdarma('detail__zdarma') }}</div>
+</section>
+{% endblock %}
